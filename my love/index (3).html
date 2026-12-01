@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Love Card ♥</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --rose:#8B1A4A;
+  --blush:#F7C5D0;
+  --ivory:#FFF8F9;
+  --petal:#FDEEF2;
+  --gold:#C97E9A;
+  --text:#2D1017;
+  --muted:#9B6070;
+}
+
+*,*::before,*::after {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:'Lato',sans-serif;
+  background:linear-gradient(135deg,#ffe4ec,#f7c5d0,#e9d5ff);
+  background-attachment:fixed;
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:1.5rem 1rem 3rem;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* FLOATING HEARTS */
+.hearts-bg {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+.heart-float {
+  position:absolute;
+  bottom:-50px;
+  opacity:0;
+  animation:floatUp linear infinite;
+  color:#e78baa;
+}
+
+@keyframes floatUp {
+  0% {transform:translateY(0) rotate(-10deg);opacity:0;}
+  10% {opacity:.65;}
+  90% {opacity:.3;}
+  100% {transform:translateY(-110vh) rotate(15deg);opacity:0;}
+}
+
+/* MANY FLOATING BACKGROUND PHOTOS */
+.floating-photos {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+
+.floating-photo {
+  position:absolute;
+  width:115px;
+  height:145px;
+  background:white;
+  padding:6px 6px 20px;
+  border-radius:8px;
+  box-shadow:0 5px 20px rgba(139,26,74,.25);
+  opacity:.8;
+  animation:photoFloat ease-in-out infinite alternate;
+  will-change:transform;
+}
+
+.floating-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:4px;
+}
+
+.photo-placeholder {
+  position:absolute;
+  inset:6px 6px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#fce4ec,#e8d5f5);
+  color:#9b6070;
+  font-size:27px;
+  border-radius:4px;
+}
+
+.photo-placeholder span {
+  font-size:10px;
+  margin-top:5px;
+}
+
+@keyframes photoFloat {
+  0% {
+    transform:translateY(0) rotate(-12deg);
+  }
+  50% {
+    transform:translateY(-30px) rotate(8deg);
+  }
+  100% {
+    transform:translateY(25px) rotate(-5deg);
+  }
+}
+
+/* ASK SCREEN */
+#askScreen {
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:90vh;
+  text-align:center;
+  gap:1.2rem;
+  padding:1.5rem;
+  width:100%;
+}
+
+.ask-emoji {
+  font-size:clamp(3rem,10vw,5rem);
+  animation:pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% {transform:scale(1);}
+  50% {transform:scale(1.15);}
+}
+
+.ask-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.5rem,6vw,2.6rem);
+  color:var(--rose);
+  line-height:1.25;
+}
+
+.ask-sub {
+  color:var(--muted);
+  font-size:clamp(.85rem,3vw,1rem);
+}
+
+.ask-buttons {
+  display:flex;
+  gap:1.2rem;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:.8rem;
+}
+
+#yesBtn {
+  background:var(--rose);
+  color:white;
+  border:none;
+  border-radius:50px;
+  padding:.85rem 2.2rem;
+  font-family:'Lato',sans-serif;
+  font-weight:700;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 4px 18px rgba(139,26,74,.3);
+}
+
+#noBtn {
+  background:white;
+  color:var(--rose);
+  border:2px solid var(--rose);
+  border-radius:50px;
+  padding:.85rem 2.2rem;
+  font-family:'Lato',sans-serif;
+  font-weight:700;
+  font-size:1.1rem;
+  cursor:pointer;
+  position:fixed;
+  z-index:50;
+  white-space:nowrap;
+}
+
+.no-label {
+  color:var(--muted);
+  font-size:.9rem;
+  font-style:italic;
+  min-height:1.4em;
+}
+
+/* YAY SCREEN */
+#yayScreen {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:linear-gradient(135deg,#ffe4ec,#f7c5d0,#e9d5ff);
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1rem;
+  text-align:center;
+  padding:2rem;
+}
+
+#yayScreen.show {
+  display:flex;
+}
+
+.yay-emoji {
+  font-size:5rem;
+  animation:bounce .6s ease infinite alternate;
+}
+
+@keyframes bounce {
+  from {transform:translateY(0);}
+  to {transform:translateY(-16px);}
+}
+
+.yay-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,6vw,3rem);
+  color:var(--rose);
+}
+
+.yay-sub {
+  color:var(--muted);
+}
+
+.yay-btn {
+  margin-top:1rem;
+  background:var(--rose);
+  color:white;
+  border:none;
+  border-radius:50px;
+  padding:.9rem 2.4rem;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 4px 18px rgba(139,26,74,.3);
+}
+
+.confetti-heart {
+  position:fixed;
+  pointer-events:none;
+  z-index:99;
+  animation:confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {transform:translateY(-10px) rotate(0deg);opacity:1;}
+  100% {transform:translateY(100vh) rotate(360deg);opacity:0;}
+}
+
+/* CARD */
+#cardScreen {
+  display:none;
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:480px;
+  padding:0 .4rem 2rem;
+}
+
+#cardScreen.show {
+  display:block;
+}
+
+.card {
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 10px 50px rgba(139,26,74,.22);
+  background:white;
+  animation:fadeSlideUp .6s ease forwards;
+}
+
+@keyframes fadeSlideUp {
+  from {opacity:0;transform:translateY(30px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.card-header {
+  background:linear-gradient(135deg,#FDEEF2,#F7C5D0);
+  padding:1.8rem 1.5rem 1.2rem;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.35rem;
+}
+
+.card-header .big-heart {
+  font-size:3rem;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+}
+
+.card-header .deco {
+  font-size:.9rem;
+  opacity:.55;
+  letter-spacing:.35em;
+  color:var(--rose);
+}
+
+.card-body {
+  padding:1.5rem 1.8rem .6rem;
+  display:flex;
+  flex-direction:column;
+  gap:.85rem;
+}
+
+.card-to {
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.card-heading {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.3rem,5vw,1.7rem);
+  line-height:1.2;
+  color:var(--rose);
+}
+
+.card-rule {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  color:var(--blush);
+  font-size:.85rem;
+  letter-spacing:.2em;
+}
+
+.card-rule::before,
+.card-rule::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background:var(--blush);
+}
+
+.card-message {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(.92rem,3.2vw,1rem);
+  line-height:1.85;
+  color:var(--text);
+}
+
+.card-message p+p {
+  margin-top:.85rem;
+}
+
+.photo-slot {
+  width:100%;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 4px 18px rgba(139,26,74,.12);
+  background:linear-gradient(135deg,#FDEEF2,#F7C5D0);
+}
+
+.photo-slot img {
+  width:100%;
+  display:block;
+  object-fit:cover;
+  max-height:260px;
+}
+
+.photo-slot .ph {
+  width:100%;
+  padding:2.5rem 1rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.35rem;
+  font-size:2.4rem;
+  color:var(--gold);
+  text-align:center;
+}
+
+.photo-slot .ph span {
+  font-family:'Lato',sans-serif;
+  font-size:.75rem;
+  color:var(--muted);
+}
+
+.photo-slot .caption {
+  text-align:center;
+  font-size:.74rem;
+  color:var(--muted);
+  font-style:italic;
+  padding:.4rem .8rem .55rem;
+  background:var(--petal);
+}
+
+.card-divider {
+  border:none;
+  border-top:1px solid var(--blush);
+  margin:.4rem 0;
+}
+
+.card-from {
+  font-size:.9rem;
+  font-weight:700;
+  color:var(--muted);
+  text-align:right;
+  padding:0 1.8rem 1.6rem;
+}
+
+.card-footer {
+  background:linear-gradient(135deg,#FDEEF2,#F7C5D0);
+  padding:.85rem;
+  text-align:center;
+  font-size:1.05rem;
+  letter-spacing:.3em;
+  color:var(--rose);
+}
+
+.card-hint {
+  text-align:center;
+  margin-top:1.2rem;
+  font-size:.78rem;
+  color:var(--muted);
+}
+
+@media(max-width:600px) {
+  .floating-photo {
+    width:65px;
+    height:85px;
+  }
+
+  .card-body {
+    padding:1.3rem 1.2rem .6rem;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .floating-photo,
+  .heart-float {
+    animation:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+<div class="floating-photos" id="floatingPhotos"></div>
+
+<!-- ASK SCREEN -->
+<div id="askScreen">
+  <div class="ask-emoji">🥺</div>
+
+  <h1 class="ask-title">Are you still mad<br>on me? 💕</h1>
+
+  <p class="ask-sub">
+    Please think carefully before answering…
+  </p>
+
+  <div class="ask-buttons">
+    <button id="yesBtn" onclick="onYes()">No 💕</button>
+    <button id="noBtn" onmouseenter="runAway()" ontouchstart="runAway(event)">Yes 😢</button>
+  </div>
+
+  <p class="no-label" id="noLabel"></p>
+</div>
+
+<!-- YAY SCREEN -->
+<div id="yayScreen">
+  <div class="yay-emoji">🥰</div>
+  <h2 class="yay-title">Thank you forgiving me 💖</h2>
+  <p class="yay-sub">Something special is waiting for you 💌</p>
+  <button class="yay-btn" onclick="showCard()">Open your letter 💌</button>
+</div>
+
+<!-- CARD -->
+<div id="cardScreen">
+  <div class="card">
+
+    <div class="card-header">
+      <div class="big-heart" id="movableHeart">💖</div>
+      <div class="deco">♥ ♡ ♥ ♡ ♥</div>
+    </div>
+
+    <div class="card-body">
+
+      <p class="card-to">To: My lovee</p>
+
+      <h2 class="card-heading">
+        You are my forever &amp; always ♥
+      </h2>
+
+      <div class="card-rule">♥ ♡ ♥</div>
+
+      <div class="card-message">
+        <p>From the very first moment I met you, I never expected that someone like you would become such an important part of my life. I didn't know that a simple conversation, a small smile, or even the smallest moments we shared would eventually mean so much to me. Somehow, without even realizing it, you became someone I look forward to talking to, someone I want to share my happiness with, and someone who makes my ordinary days feel a little more special.</p>
+      </div>
+
+      <div class="photo-slot">
+        <div class="ph"><img src="image/picture3.jpg" alt="photo 1"></div>
+        <p class="caption">✨</p>
+      </div>
+
+      <div class="card-message">
+        <p>I may not always have the perfect words to express what I feel, but I hope you know how much you mean to me. Sometimes, I find myself smiling just by remembering our conversations, thinking about your laugh, or remembering the little things you do. It's amazing how one person can make such a big difference in someone's life without even trying.
+
+I want you to know that you don't have to be perfect around me. You don't always have to be happy, strong, or have everything figured out. You can have bad days, make mistakes, feel tired, and be yourself without pretending to be someone else. I want to appreciate not only your happiest moments but also the days when things aren't going as planned. I want you to feel comfortable being yourself because that's the person I want to know and understand.</p>
+      </div>
+
+      <div class="photo-slot">
+        <div class="ph"><img src="image/picture8.jpg" alt="photo 2"></div>
+        <!-- <img src="image/picture8.jpg" alt="photo 2"> -->
+        <p class="caption">💕</p>
+      </div>
+
+      <div class="card-message">
+        <p>If there are days when you doubt yourself, I hope you remember that you are someone worth appreciating. You have your own beautiful way of making things meaningful, and even the smallest things about you can make my day better. I hope I can remind you of your worth whenever you forget it.
+
+I know that life isn't always easy. There will be misunderstandings, difficult days, unexpected problems, and moments when we don't know what to say. But I hope we always choose understanding over pride, communication over silence, and patience over giving up. I don't expect everything to be perfect. I just hope that whatever comes our way, we continue learning how to understand and appreciate each other.</p>
+      </div>
+
+      <div class="photo-slot">
+        <div class="ph"><img src="image/picture9.jpg" alt="photo 3"></div>
+        <!-- <img src="image/picture9.jpg" alt="photo 3"> -->
+        <p class="caption">🌸</p>
+      </div>
+
+      <div class="card-message">
+        <p>I want to create memories with you, both big and small. I want to laugh with you over silly things, listen to your stories even when they seem random, celebrate your achievements, support your dreams, and enjoy the simple moments that we might not realize are special until we look back at them someday.</p>
+      </div>
+
+      <div class="photo-slot">
+        <div class="ph"><img src="image/picture5.jpg" alt="photo 4"></div>
+        <!-- <img src="image/picture5.jpg" alt="photo 4"> -->
+        <p class="caption">💖</p>
+      </div>
+
+      <div class="card-message">
+        <p>Thank you for coming into my life, love. Thank you for your time, your kindness, your presence, and for all the little things that you may not even realize I appreciate. You make me understand that sometimes happiness isn't about having something extraordinary. Sometimes, it's simply about having someone whose presence makes an ordinary day feel extraordinary.
+
+And if I could make one promise, it would be that I will always try to understand you, respect you, appreciate you, and remind you that you matter. I cannot promise that every day will be perfect, but I can promise to keep choosing kindness, honesty, patience, and effort.</p>
+      </div>
+
+      <div class="photo-slot">
+        <div class="ph"><img src="image/picture10.jpg" alt="photo 5"></div>
+        <!-- <img src="image/picture10.jpg" alt="photo 5"> -->
+        <p class="caption">🌹</p>
+      </div>
+
+      <div class="card-message">
+        <p>No matter how many pictures we take or how many memories we create, I know that words will never be enough to explain how special you are to me. But I hope this little letter gives you an idea of how much space you occupy in my heart.
+
+If I had to choose again, I would still be happy to meet you, know you, and make more beautiful memories with you.
+
+So here's to more laughter, more random conversations, more unforgettable moments, and more reasons to smile.
+
+You are special to me, love. More than these words could ever explain.</p>
+      </div>
+
+    </div>
+
+    <hr class="card-divider">
+
+    <p class="card-from">— With all my love, always ♡</p>
+
+    <div class="card-footer">♥ ♡ ♥ ♡ ♥ ♡ ♥</div>
+  </div>
+
+  <p class="card-hint">💡 Screenshot this card to save or share it.</p>
+</div>
+
+<script>
+
+/* FLOATING HEARTS */
+const bg = document.getElementById('heartsBg');
+const syms = ['♥','♡','❤','💕','💗'];
+
+function spawnHeart() {
+  const h = document.createElement('div');
+  h.className = 'heart-float';
+  h.textContent = syms[Math.floor(Math.random()*syms.length)];
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.fontSize = (0.8+Math.random()*1.4) + 'rem';
+
+  const dur = 7 + Math.random()*8;
+  h.style.animationDuration = dur + 's';
+
+  bg.appendChild(h);
+  setTimeout(() => h.remove(),dur*1000);
+}
+
+for(let i=0;i<14;i++) spawnHeart();
+setInterval(spawnHeart,1500);
+
+
+/* FLOATING BACKGROUND PICTURES */
+
+// Add your photos here.
+// You can add as many image filenames as you want.
+
+const photoImages = [
+  "image/picture1.jpg",
+  "image/picture2.jpg",
+  "image/picture3.jpg",
+  "image/picture4.jpg",
+  "image/picture5.jpg",
+  "image/picture6.jpg",
+  "image/picture7.jpg",
+  "image/picture8.jpg",
+  "image/picture9.jpg",
+  "image/picture10.jpg",
+  "image/picture11.jpg",
+  "image/picture12.jpg",
+  "image/picture13.jpg",
+  "image/picture14.jpg",
+  "image/picture15.jpg",
+  "image/picture16.jpg",
+  "image/picture17.jpg",
+  "image/picture18.jpg",
+  "image/picture19.jpg",
+  "image/picture20.jpg"
+];
+
+const floatingPhotos = document.getElementById('floatingPhotos');
+
+function createFloatingPhotos() {
+
+  photoImages.forEach((src,index) => {
+
+    const frame = document.createElement('div');
+    frame.className = 'floating-photo';
+
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = 'Memory photo';
+
+    const placeholder = document.createElement('div');
+    placeholder.className = 'photo-placeholder';
+    placeholder.innerHTML = '📷<span>Memory</span>';
+
+    img.onerror = () => {
+      img.style.display = 'none';
+    };
+
+    img.onload = () => {
+      placeholder.style.display = 'none';
+    };
+
+    frame.appendChild(img);
+    frame.appendChild(placeholder);
+
+    // Random positions across the screen
+    frame.style.left = Math.random()*95 + 'vw';
+    frame.style.top = Math.random()*95 + 'vh';
+
+    // Random photo sizes
+    const size = 75 + Math.random()*65;
+    frame.style.width = size + 'px';
+    frame.style.height = (size*1.25) + 'px';
+
+    // Random rotation
+    frame.style.transform =
+      `rotate(${Math.random()*40-20}deg)`;
+
+    // Random animation
+    frame.style.animationDuration =
+      (6 + Math.random()*10) + 's';
+
+    frame.style.animationDelay =
+      (Math.random()*5) + 's';
+
+    // Random transparency
+    frame.style.opacity =
+      (0.45 + Math.random()*0.4).toString();
+
+    floatingPhotos.appendChild(frame);
+
+  });
+
+}
+
+createFloatingPhotos();
+
+
+/* NO BUTTON */
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const noLabel = document.getElementById('noLabel');
+
+let noEscapes = 0;
+let yesFontSize = 1.0;
+
+const taunts = [
+  "Nuh-uh! 😏",
+  "Too slow! 🏃‍♀️",
+  "Catch me! 💨",
+  "Nice try! 😂",
+  "Running away! 🚀",
+  "Nope nope! 🙈",
+  "Can't click me! 😝",
+  "Hehehe! 🤭",
+  "Still no! 💃",
+  "Too fast! ⚡"
+];
+
+window.addEventListener('load',() => {
+  const r = noBtn.getBoundingClientRect();
+  noBtn.style.left = r.left + 'px';
+  noBtn.style.top = r.top + 'px';
+});
+
+function runAway(e) {
+  if(e) e.preventDefault();
+
+  noEscapes++;
+
+  yesFontSize = Math.min(yesFontSize+0.2,2.6);
+  yesBtn.style.fontSize = yesFontSize + 'rem';
+
+  noLabel.textContent =
+    taunts[Math.min(noEscapes-1,taunts.length-1)];
+
+  if(noEscapes>=8) {
+    const s = Math.max(0.5,1-(noEscapes-8)*0.06);
+    noBtn.style.transform = `scale(${s})`;
+  }
+
+  const margin = 20;
+  const bw = noBtn.offsetWidth || 110;
+  const bh = noBtn.offsetHeight || 48;
+
+  const maxX = Math.max(margin,window.innerWidth-bw-margin);
+  const maxY = Math.max(margin,window.innerHeight-bh-margin);
+
+  noBtn.style.left =
+    (margin+Math.random()*(maxX-margin)) + 'px';
+
+  noBtn.style.top =
+    (margin+Math.random()*(maxY-margin)) + 'px';
+}
+
+
+/* YES BUTTON */
+function onYes() {
+
+  document.getElementById('askScreen').style.display = 'none';
+  noBtn.style.display = 'none';
+
+  const conf = ['💖','💕','❤️','💗','♥','🌹','💘','🌸'];
+
+  for(let i=0;i<50;i++) {
+    const c = document.createElement('div');
+
+    c.className = 'confetti-heart';
+    c.textContent = conf[Math.floor(Math.random()*conf.length)];
+
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.top = '-20px';
+    c.style.fontSize = (1+Math.random()*1.6) + 'rem';
+    c.style.animationDuration = (1.5+Math.random()*2) + 's';
+
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(),4500);
+  }
+
+  document.getElementById('yayScreen').classList.add('show');
+}
+
+
+/* OPEN LETTER */
+function showCard() {
+  document.getElementById('yayScreen').classList.remove('show');
+  document.getElementById('cardScreen').classList.add('show');
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+}
+
+
+/* MOVABLE HEART */
+const movableHeart = document.getElementById('movableHeart');
+
+let dragging = false;
+let startX = 0;
+let startY = 0;
+let heartX = 0;
+let heartY = 0;
+
+movableHeart.addEventListener('pointerdown',e => {
+  dragging = true;
+  startX = e.clientX-heartX;
+  startY = e.clientY-heartY;
+  movableHeart.setPointerCapture(e.pointerId);
+});
+
+movableHeart.addEventListener('pointermove',e => {
+  if(!dragging) return;
+
+  heartX = e.clientX-startX;
+  heartY = e.clientY-startY;
+
+  movableHeart.style.transform =
+    `translate(${heartX}px,${heartY}px)`;
+});
+
+movableHeart.addEventListener('pointerup',() => {
+  dragging = false;
+});
+
+movableHeart.addEventListener('pointercancel',() => {
+  dragging = false;
+});
+
+</script>
+
+</body>
+</html>
